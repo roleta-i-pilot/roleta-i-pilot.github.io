@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ROLETA PRO – wgraj program</title>
-<meta name="description" content="Wgraj program do sterownika rolet ROLETA PRO (ESP32-C3) prosto z przeglądarki, przez kabel USB.">
+<title>Roleta i Pilot – wgraj program</title>
+<meta name="description" content="Wgraj program do odbiornika lub pilota rolet ROLETA PRO (ESP32-C3) prosto z przeglądarki, przez kabel USB.">
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module" onerror="document.documentElement.classList.add('brak')"></script>
 <style>
 :root{--noc:#0b0e22;--pole:#151a36;--linia:#2c3460;--tekst:#f3f1f6;--cichy:#b3b5cf;--zachod:#f5a95c;color-scheme:dark}
@@ -37,29 +37,56 @@ details{border-top:1px solid var(--linia);padding:15px 0}summary{cursor:pointer;
 a{color:#ffc58c}
 footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);color:var(--cichy);font-size:14px}footer p{margin:0 0 8px}
 @media(max-width:760px){.hero,.warianty{grid-template-columns:1fr;gap:28px}.hero{padding-top:34px;padding-bottom:34px}.wgraj{width:100%}}
+.wybor{border:0;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wybor legend{padding:0;margin:0 0 8px;font-weight:600}
+.wybor label{position:relative;flex:1 1 150px;max-width:240px;cursor:pointer}
+.wybor input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.wybor span{display:block;padding:12px 16px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:rgba(11,14,34,.45);line-height:1.35}
+.wybor b{display:block;font-size:18px}
+.wybor small{font-size:14px;color:#dcd9e8}
+.wybor input:checked+span{border-color:var(--zachod);background:rgba(11,14,34,.85)}
+.wybor input:checked+span b::before{content:"✓ ";color:var(--zachod)}
+.wybor input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><div class="w hero">
   <div>
-    <h1>Wgraj program do ROLETA PRO</h1>
-    <p>Podłącz ESP32-C3 Super Mini kablem USB i kliknij przycisk. Nie musisz niczego instalować. Program jest ten sam dla wszystkich trzech wariantów.</p>
+    <h1>Roleta i Pilot: wgraj program</h1>
+    <p>Podłącz ESP32-C3 Super Mini kablem USB i kliknij przycisk. Nie musisz niczego instalować.</p>
+    <fieldset class="wybor">
+      <legend>Co chcesz wgrać?</legend>
+      <label><input type="radio" name="co" value="odbiornik" checked><span><b>Odbiornik</b><small>płytka w napędzie ROLETA PRO</small></span></label>
+      <label><input type="radio" name="co" value="pilot"><span><b>Pilot</b><small>płytka w pilocie z ekranem</small></span></label>
+    </fieldset>
+    <div data-co="odbiornik">
     <esp-web-install-button manifest="manifest.json">
-      <button class="wgraj" slot="activate">Podłącz i wgraj program</button>
+      <button class="wgraj" slot="activate">Podłącz i wgraj odbiornik</button>
       <span class="info" slot="unsupported">Ta przeglądarka nie umie wgrywać przez USB. Otwórz tę stronę na komputerze w Chrome, Edge albo Operze.</span>
       <span class="info" slot="not-allowed">Wgrywanie działa tylko przez bezpieczne połączenie. Otwórz stronę z adresem zaczynającym się od https://.</span>
     </esp-web-install-button>
+    </div>
+    <div data-co="pilot" hidden>
+    <esp-web-install-button manifest="manifest-pilot.json">
+      <button class="wgraj" slot="activate">Podłącz i wgraj pilota</button>
+      <span class="info" slot="unsupported">Ta przeglądarka nie umie wgrywać przez USB. Otwórz tę stronę na komputerze w Chrome, Edge albo Operze.</span>
+      <span class="info" slot="not-allowed">Wgrywanie działa tylko przez bezpieczne połączenie. Otwórz stronę z adresem zaczynającym się od https://.</span>
+    </esp-web-install-button>
+    </div>
     <span class="info nieladuje">Nie udało się wczytać narzędzia do wgrywania. Sprawdź internet i odśwież stronę.</span>
   </div>
-  <img src="img/okno.jpg" width="1400" height="788" alt="Napęd ROLETA PRO zamontowany przy oknie (wizualizacja)">
+  <img data-co="odbiornik" src="img/okno.jpg" width="1400" height="788" alt="Napęd ROLETA PRO zamontowany przy oknie (wizualizacja)">
+  <img data-co="pilot" hidden src="img/pilot.jpg" width="1400" height="788" loading="lazy" alt="Pilot z ekranem na bazie do ładowania (wizualizacja)">
 </div></header>
 <main class="w">
+<div data-co="odbiornik">
 <section>
   <h2>Wgrywanie</h2>
   <p class="uwaga"><b>Najpierw odłącz zasilacz rolety od gniazdka.</b> Podczas wgrywania płytka ma być zasilana tylko z USB.</p>
   <ol class="kroki">
     <li><b>Podłącz płytkę do komputera</b><span>Użyj kabla USB-C, który przesyła dane. Kabel tylko do ładowania nie zadziała.</span></li>
-    <li><b>Kliknij „Podłącz i wgraj program”</b><span>Z listy wybierz port o nazwie podobnej do „USB JTAG/serial debug unit” i kliknij „Połącz”.</span></li>
+    <li><b>Kliknij „Podłącz i wgraj odbiornik”</b><span>Z listy wybierz port o nazwie podobnej do „USB JTAG/serial debug unit” i kliknij „Połącz”.</span></li>
     <li><b>Wybierz „Install ROLETA PRO”</b><span>Na nowej płytce zaznacz „Erase device”. Przy aktualizacji nie zaznaczaj, wtedy ustawienia zostaną.</span></li>
     <li><b>Poczekaj na koniec</b><span>Nie odłączaj kabla ani nie zamykaj karty, dopóki okienko nie pokaże, że instalacja się zakończyła.</span></li>
   </ol>
@@ -93,10 +120,55 @@ footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);col
   <details><summary>Po wgraniu nie widać sieci Roleta</summary><p>Naciśnij RESET albo odłącz i podłącz USB. Jeśli płytka była już używana z Wi-Fi, wgraj program jeszcze raz i zaznacz „Erase device”.</p></details>
   <details><summary>Aktualizacja bez kabla</summary><p>Pobierz <a href="program/firmware.bin" download="roleta-pro-1.0.bin">plik programu 1.0</a> i wgraj go na stronie rolety: Ustawienia → Aktualizacja firmware.</p></details>
 </section>
+</div>
+<div data-co="pilot" hidden>
+<section>
+  <h2>Wgrywanie</h2>
+  <p class="uwaga"><b>Najpierw wyłącz pilota włącznikiem i zdejmij go z bazy.</b> Podczas wgrywania płytka ma być zasilana tylko z USB.</p>
+  <ol class="kroki">
+    <li><b>Podłącz płytkę do komputera</b><span>Gniazdo USB jest w środku pilota, więc wgraj program przed zamknięciem obudowy. Użyj kabla USB-C, który przesyła dane.</span></li>
+    <li><b>Kliknij „Podłącz i wgraj pilota”</b><span>Z listy wybierz port o nazwie podobnej do „USB JTAG/serial debug unit” i kliknij „Połącz”.</span></li>
+    <li><b>Wybierz „Install Pilot rolet”</b><span>Na nowej płytce zaznacz „Erase device”. Przy aktualizacji nie zaznaczaj, wtedy ustawienia zostaną.</span></li>
+    <li><b>Poczekaj na koniec</b><span>Nie odłączaj kabla ani nie zamykaj karty, dopóki okienko nie pokaże, że instalacja się zakończyła.</span></li>
+  </ol>
+</section>
+<section>
+  <h2>Pierwsze uruchomienie</h2>
+  <ol class="kroki">
+    <li><b>Odłącz USB i włącz pilota</b><span>Sprawdź ekran i wszystkie przyciski, zanim zamkniesz obudowę.</span></li>
+    <li><b>Kliknij „Sparuj nowy pilot” na stronie odbiornika</b><span>Odbiornik też musi mieć program z tej strony.</span></li>
+    <li><b>W pilocie wybierz Ustawienia → Dodaj odbiornik</b><span>Gdy strona odbiornika znajdzie pilota, kliknij „Paruj znaleziony pilot”.</span></li>
+    <li><b>Podłącz Wi-Fi, jeśli chcesz</b><span>Służy do pogody, godziny i Home Assistant. Wybierz Ustawienia → Sieć Wi-Fi, połącz telefon z siecią <code>Pilot</code> i wskaż swoją sieć. Ma to być ta sama sieć, w której jest odbiornik.</span></li>
+  </ol>
+</section>
+<section>
+  <h2>Gdy coś nie działa</h2>
+  <details><summary>Na liście nie ma żadnego portu</summary><p>Zmień kabel lub gniazdo USB. Jeśli to nie pomoże, przytrzymaj na płytce przycisk BOOT, naciśnij i puść RESET, a potem puść BOOT. Kliknij przycisk na stronie jeszcze raz.</p></details>
+  <details><summary>Port jest zajęty</summary><p>Zamknij inne programy, które używają płytki, na przykład Arduino IDE, PlatformIO albo monitor portu.</p></details>
+  <details><summary>Ekran jest biały albo czarny</summary><p>Naciśnij RESET. Jeśli to nie pomoże, sprawdź przewody ekranu: SCK, MOSI, CS, DC, RESET i LED.</p></details>
+  <details><summary>Pilot nie paruje się z odbiornikiem</summary><p>Wgraj na oba urządzenia program z tej strony i podejdź z pilotem bliżej rolety.</p></details>
+  <details><summary>Aktualizacja bez kabla</summary><p>Pobierz <a href="program/pilot/firmware.bin" download="pilot-rolet-1.0.bin">plik programu 1.0</a> i wgraj go na stronie pilota: Aktualizacja programu. Pilot musi być połączony z Wi-Fi.</p></details>
+  <details><summary>Bezpieczeństwo strony pilota</summary><p>Strona pilota nie ma hasła. Każdy w Twojej sieci Wi-Fi może zmienić ustawienia. Nie udostępniaj jej w internecie.</p></details>
+</section>
+</div>
 </main>
 <footer class="w">
-  <p>© 2026 autor projektu ROLETA PRO. Program jest udostępniony bezpłatnie, w stanie takim, jaki jest, bez gwarancji.</p>
-  <p>Program używa <a href="https://github.com/espressif/arduino-esp32">Arduino-ESP32</a> (LGPL 2.1), <a href="https://github.com/espressif/esp-idf">ESP-IDF</a> (Apache 2.0) i <a href="https://github.com/knolleary/pubsubclient">PubSubClient</a> (MIT, © Nicholas O’Leary). Wgrywanie zapewnia <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a> (Apache 2.0).</p>
+  <p>© 2026 autor projektów ROLETA PRO i Pilot rolet. Programy są udostępnione bezpłatnie, w stanie takim, jaki jest, bez gwarancji.</p>
+  <p>Programy używają <a href="https://github.com/espressif/arduino-esp32">Arduino-ESP32</a> (LGPL 2.1), <a href="https://github.com/espressif/esp-idf">ESP-IDF</a> (Apache 2.0). Odbiornik używa też <a href="https://github.com/knolleary/pubsubclient">PubSubClient</a> (MIT, © Nicholas O’Leary), a pilot <a href="program/pilot/LICENCJA_Adafruit_GFX.txt">Adafruit GFX</a>, <a href="program/pilot/LICENCJA_Adafruit_ILI9341.txt">Adafruit ILI9341</a>, <a href="program/pilot/LICENCJA_Adafruit_BusIO.txt">Adafruit BusIO</a> i <a href="program/pilot/LICENCJA_U8g2_for_Adafruit_GFX.txt">U8g2 for Adafruit GFX</a>. Wgrywanie zapewnia <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a> (Apache 2.0).</p>
 </footer>
+<script>
+(function(){
+  var pola=document.querySelectorAll('input[name=co]');
+  function pokaz(co){
+    document.querySelectorAll('[data-co]').forEach(function(e){e.hidden=e.dataset.co!==co});
+    pola.forEach(function(p){p.checked=p.value===co});
+  }
+  function zAdresu(){pokaz(location.hash==='#pilot'?'pilot':'odbiornik')}
+  pola.forEach(function(p){p.addEventListener('change',function(){
+    pokaz(p.value);history.replaceState(null,'',p.value==='pilot'?'#pilot':location.pathname+location.search);
+  })});
+  addEventListener('hashchange',zAdresu);zAdresu();
+})();
+</script>
 </body>
 </html>
