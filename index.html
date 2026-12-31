@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROLETA PRO – wgraj program</title>
+<meta name="description" content="Wgraj program do sterownika rolet ROLETA PRO (ESP32-C3) prosto z przeglądarki, przez kabel USB.">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module" onerror="document.documentElement.classList.add('brak')"></script>
+<style>
+:root{--noc:#0b0e22;--pole:#151a36;--linia:#2c3460;--tekst:#f3f1f6;--cichy:#b3b5cf;--zachod:#f5a95c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--noc);color:var(--tekst);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(180deg,#2a2447 0%,#5c3b58 55%,#9a5a56 100%)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding-top:52px;padding-bottom:52px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:0 0 26px;max-width:34em}
+.hero img{width:100%;height:auto;border-radius:14px;display:block}
+.wgraj{font:600 19px/1 system-ui,"Segoe UI",Roboto,sans-serif;color:#231407;background:var(--zachod);border:0;border-radius:12px;padding:19px 28px;cursor:pointer}
+.wgraj:hover{background:#ffc083}
+.wgraj:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.info{display:block;background:rgba(11,14,34,.72);border-radius:12px;padding:14px 18px;max-width:32em}
+.nieladuje{display:none}.brak .nieladuje{display:block}.brak esp-web-install-button{display:none}
+h2{font-size:28px;line-height:1.2;margin:0 0 20px;letter-spacing:-.01em}
+section{padding:48px 0 0}
+ol.kroki{list-style:none;counter-reset:k;margin:0;padding:0}
+ol.kroki li{counter-increment:k;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:18px 0;border-top:1px solid var(--linia)}
+ol.kroki li::before{content:counter(k);font-size:24px;font-weight:700;color:var(--zachod);line-height:1.2;grid-row:1/3}
+ol.kroki b{font-size:18px}ol.kroki span{color:var(--cichy);grid-column:2}
+code{font:600 .95em ui-monospace,Consolas,monospace;color:#fff;background:#242b55;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.uwaga{background:#3a2430;border-radius:12px;padding:16px 20px;margin:0 0 22px}
+.warianty{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.warianty img{width:100%;height:auto;border-radius:14px;display:block}
+.tab{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--linia)}th{color:var(--cichy);font-weight:600}
+details{border-top:1px solid var(--linia);padding:15px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--cichy);margin:10px 0 0}
+a{color:#ffc58c}
+footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);color:var(--cichy);font-size:14px}footer p{margin:0 0 8px}
+@media(max-width:760px){.hero,.warianty{grid-template-columns:1fr;gap:28px}.hero{padding-top:34px;padding-bottom:34px}.wgraj{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="w hero">
+  <div>
+    <h1>Wgraj program do ROLETA PRO</h1>
+    <p>Podłącz ESP32-C3 Super Mini kablem USB i kliknij przycisk. Nie musisz niczego instalować. Program jest ten sam dla wszystkich trzech wariantów.</p>
+    <esp-web-install-button manifest="manifest.json">
+      <button class="wgraj" slot="activate">Podłącz i wgraj program</button>
+      <span class="info" slot="unsupported">Ta przeglądarka nie umie wgrywać przez USB. Otwórz tę stronę na komputerze w Chrome, Edge albo Operze.</span>
+      <span class="info" slot="not-allowed">Wgrywanie działa tylko przez bezpieczne połączenie. Otwórz stronę z adresem zaczynającym się od https://.</span>
+    </esp-web-install-button>
+    <span class="info nieladuje">Nie udało się wczytać narzędzia do wgrywania. Sprawdź internet i odśwież stronę.</span>
+  </div>
+  <img src="img/okno.jpg" width="1400" height="788" alt="Napęd ROLETA PRO zamontowany przy oknie (wizualizacja)">
+</div></header>
+<main class="w">
+<section>
+  <h2>Wgrywanie</h2>
+  <p class="uwaga"><b>Najpierw odłącz zasilacz rolety od gniazdka.</b> Podczas wgrywania płytka ma być zasilana tylko z USB.</p>
+  <ol class="kroki">
+    <li><b>Podłącz płytkę do komputera</b><span>Użyj kabla USB-C, który przesyła dane. Kabel tylko do ładowania nie zadziała.</span></li>
+    <li><b>Kliknij „Podłącz i wgraj program”</b><span>Z listy wybierz port o nazwie podobnej do „USB JTAG/serial debug unit” i kliknij „Połącz”.</span></li>
+    <li><b>Wybierz „Install ROLETA PRO”</b><span>Na nowej płytce zaznacz „Erase device”. Przy aktualizacji nie zaznaczaj, wtedy ustawienia zostaną.</span></li>
+    <li><b>Poczekaj na koniec</b><span>Nie odłączaj kabla ani nie zamykaj karty, dopóki okienko nie pokaże, że instalacja się zakończyła.</span></li>
+  </ol>
+</section>
+<section>
+  <h2>Pierwsze uruchomienie</h2>
+  <ol class="kroki">
+    <li><b>Odłącz USB i podłącz zasilacz rolety</b><span>Silniki potrzebują zasilacza. Nie podłączaj USB i zasilacza jednocześnie.</span></li>
+    <li><b>Połącz telefon z siecią urządzenia</b><span>Sieć nazywa się <code>Roleta-XXXXXX</code>, a hasło to <code>roleta-start</code>. Kreator otworzy się sam. Jeśli nie, wpisz w przeglądarce <code>192.168.4.1</code>.</span></li>
+    <li><b>Wybierz domowe Wi-Fi i silniki</b><span>Podaj liczbę rolet i typ każdego silnika według tabeli poniżej.</span></li>
+    <li><b>Skalibruj rolety</b><span>Ustaw pozycję zamkniętą i otwartą.</span></li>
+    <li><b>Ustaw własne hasło</b><span>Po zapisaniu strona rolety działa pod adresem, który pokaże kreator. Login to <code>admin</code>.</span></li>
+  </ol>
+</section>
+<section class="warianty">
+  <div>
+    <h2>Który silnik wybrać w kreatorze</h2>
+    <div class="tab"><table>
+      <tr><th>Wariant</th><th>Roleta 1</th><th>Roleta 2</th></tr>
+      <tr><td>1</td><td>NEMA 17</td><td>NEMA 17</td></tr>
+      <tr><td>2</td><td>28BYJ-48</td><td>NEMA 17</td></tr>
+      <tr><td>3</td><td>28BYJ-48</td><td>28BYJ-48</td></tr>
+    </table></div>
+  </div>
+  <img src="img/warianty.jpg" width="1200" height="675" loading="lazy" alt="Trzy warianty elektroniki (wizualizacja)">
+</section>
+<section>
+  <h2>Gdy coś nie działa</h2>
+  <details><summary>Na liście nie ma żadnego portu</summary><p>Zmień kabel lub gniazdo USB. Jeśli to nie pomoże, przytrzymaj na płytce przycisk BOOT, naciśnij i puść RESET, a potem puść BOOT. Kliknij przycisk na stronie jeszcze raz.</p></details>
+  <details><summary>Port jest zajęty</summary><p>Zamknij inne programy, które używają płytki, na przykład Arduino IDE, PlatformIO albo monitor portu.</p></details>
+  <details><summary>Po wgraniu nie widać sieci Roleta</summary><p>Naciśnij RESET albo odłącz i podłącz USB. Jeśli płytka była już używana z Wi-Fi, wgraj program jeszcze raz i zaznacz „Erase device”.</p></details>
+  <details><summary>Aktualizacja bez kabla</summary><p>Pobierz <a href="program/firmware.bin" download="roleta-pro-1.0.bin">plik programu 1.0</a> i wgraj go na stronie rolety: Ustawienia → Aktualizacja firmware.</p></details>
+</section>
+</main>
+<footer class="w">
+  <p>© 2026 autor projektu ROLETA PRO. Program jest udostępniony bezpłatnie, w stanie takim, jaki jest, bez gwarancji.</p>
+  <p>Program używa <a href="https://github.com/espressif/arduino-esp32">Arduino-ESP32</a> (LGPL 2.1), <a href="https://github.com/espressif/esp-idf">ESP-IDF</a> (Apache 2.0) i <a href="https://github.com/knolleary/pubsubclient">PubSubClient</a> (MIT, © Nicholas O’Leary). Wgrywanie zapewnia <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a> (Apache 2.0).</p>
+</footer>
+</body>
+</html>
