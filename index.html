@@ -47,6 +47,16 @@ footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);col
 .wybor input:checked+span{border-color:var(--zachod);background:rgba(11,14,34,.85)}
 .wybor input:checked+span b::before{content:"✓ ";color:var(--zachod)}
 .wybor input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.wiecej{margin:16px 0 0!important}
+.wstep{margin:0 0 20px;max-width:44em}
+.umie{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:0}
+.umie div{padding:14px 0;border-top:1px solid var(--linia)}
+.umie dt{font-weight:600;font-size:18px}.umie dd{margin:2px 0 0;color:var(--cichy)}
+#liczniki{padding-bottom:36px}.liczniki{display:flex;flex-wrap:wrap;gap:12px 56px;margin:0 0 12px}
+.liczniki p{margin:0}.liczniki b{display:block;font-size:36px;line-height:1.2;color:var(--zachod);font-variant-numeric:tabular-nums}
+.razem td:first-child{font-weight:600}.razem td{vertical-align:top}
+section[id]{scroll-margin-top:12px}
+@media(max-width:760px){.umie{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -74,12 +84,57 @@ footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);col
       <span class="info" slot="not-allowed">Wgrywanie działa tylko przez bezpieczne połączenie. Otwórz stronę z adresem zaczynającym się od https://.</span>
     </esp-web-install-button>
     </div>
+    <p class="wiecej"><a href="#mozliwosci">Co robi ten program?</a></p>
     <span class="info nieladuje">Nie udało się wczytać narzędzia do wgrywania. Sprawdź internet i odśwież stronę.</span>
   </div>
   <img data-co="odbiornik" src="img/okno.jpg" width="1400" height="788" alt="Napęd ROLETA PRO zamontowany przy oknie (wizualizacja)">
   <img data-co="pilot" hidden src="img/pilot.jpg" width="1400" height="788" loading="lazy" alt="Pilot z ekranem na bazie do ładowania (wizualizacja)">
 </div></header>
 <main class="w">
+<section id="mozliwosci">
+  <div data-co="odbiornik">
+  <h2>Co potrafi sam odbiornik</h2>
+  <p class="wstep">To program napędu ROLETA PRO. Działa samodzielnie, pilot nie jest potrzebny.</p>
+  <dl class="umie">
+    <div><dt>Porusza roletami</dt><dd>Steruje jedną lub dwiema roletami. Każda może mieć inny silnik: NEMA 17 albo 28BYJ-48. Silnik łagodnie rusza i hamuje.</dd></div>
+    <div><dt>Ma własną stronę WWW</dt><dd>Otwierasz ją w telefonie lub na komputerze. Ustawiasz roletę w procentach albo jednym kliknięciem: Dzień, Noc, Otwórz. Strona jest chroniona hasłem.</dd></div>
+    <div><dt>Działa sam według słońca</dt><dd>Otwiera rolety o wschodzie i zamyka o zachodzie, od razu albo powoli, nawet przez 3 godziny. Możesz przesunąć godzinę startu.</dd></div>
+    <div><dt>Łączy się z Home Assistant</dt><dd>Rolety pojawiają się tam same przez MQTT. Działa otwieranie, zamykanie, stop i ustawianie w procentach.</dd></div>
+    <div><dt>Radzi sobie z brakiem prądu i Wi-Fi</dt><dd>Po powrocie prądu pobiera godzinę z internetu i nadrabia ominięty wschód lub zachód. Gdy prąd zniknie w czasie jazdy, prosi o sprawdzenie położenia. Bez Wi-Fi automatyka działa dalej.</dd></div>
+    <div><dt>Ułatwia ustawienie i naprawę</dt><dd>Kreator prowadzi przez Wi-Fi, silniki i kalibrację. Na stronie są też dziennik zdarzeń, diagnostyka i aktualizacja programu bez kabla.</dd></div>
+  </dl>
+  </div>
+  <div data-co="pilot" hidden>
+  <h2>Co potrafi pilot</h2>
+  <p class="wstep">To program pilota z ekranem. Żeby sterować roletami, potrzebuje co najmniej jednego odbiornika ROLETA PRO. Bez odbiornika działa jako zegar, termometr i stacja pogody.</p>
+  <dl class="umie">
+    <div><dt>Steruje roletami z przycisków</dt><dd>Krótkie naciśnięcie to Dzień lub Noc, przytrzymanie przez 2 sekundy to całkiem w górę lub w dół. Ten sam przycisk w czasie jazdy zatrzymuje roletę.</dd></div>
+    <div><dt>Pokazuje rolety na ekranie</dt><dd>Widzisz położenie każdej rolety w procentach i animację w czasie jazdy.</dd></div>
+    <div><dt>Obsługuje kilka pokoi</dt><dd>Zapamiętuje do 6 odbiorników, czyli do 12 rolet. Wybierasz pokój z listy na ekranie.</dd></div>
+    <div><dt>Jest zegarem i stacją pogody</dt><dd>Gdy go nie używasz, pokazuje godzinę, datę, temperaturę w pokoju i na zewnątrz oraz pogodę. W nocy sam się przyciemnia. Pogoda wymaga Wi-Fi.</dd></div>
+    <div><dt>Pilnuje baterii</dt><dd>Pokazuje stan baterii w procentach i to, czy ładuje się na bazie.</dd></div>
+    <div><dt>Ma własną stronę WWW</dt><dd>Po podłączeniu do Wi-Fi ustawisz na niej ekran, pogodę i tryb nocny oraz wgrasz nowy program bez kabla.</dd></div>
+    <div><dt>Łączy się z Home Assistant</dt><dd>Wysyła przez MQTT temperaturę w pokoju, stan baterii i ładowania. Może też pokazywać temperaturę z Twojego czujnika na zewnątrz.</dd></div>
+  </dl>
+  </div>
+</section>
+<section id="razem">
+  <h2>Co zyskujesz, gdy masz oba</h2>
+  <div class="tab"><table class="razem">
+    <tr><th></th><th>Sam odbiornik</th><th>Odbiornik i pilot</th></tr>
+    <tr><td>Sterowanie</td><td>Strona WWW, Home Assistant, automatyka słońca</td><td>To samo oraz przyciski pilota</td></tr>
+    <tr><td>Gdy nie ma Wi-Fi</td><td>Działa tylko automatyka</td><td>Działa automatyka i przyciski pilota</td></tr>
+    <tr><td>Położenie rolet</td><td>Na stronie i w Home Assistant</td><td>Także na ekranie pilota, na żywo</td></tr>
+    <tr><td>Liczba rolet</td><td>1 lub 2 na odbiornik</td><td>Do 12 z jednego pilota (6 odbiorników)</td></tr>
+  </table></div>
+  <ul>
+    <li>Pilot łączy się z odbiornikiem bezpośrednio przez radio. Każda para ma własny klucz szyfrowania.</li>
+    <li>Odbiornik przekazuje pilotowi nazwę pokoju, Twój obrazek i godzinę.</li>
+    <li>Strona odbiornika pokazuje baterię i zasięg pilota.</li>
+    <li>Z pilota możesz uruchomić odbiornik ponownie.</li>
+  </ul>
+  <p class="wstep">Jeden odbiornik może mieć tylko jednego pilota. Gdy pilot jest podłączony do Wi-Fi, musi to być ta sama sieć, w której są odbiorniki.</p>
+</section>
 <div data-co="odbiornik">
 <section>
   <h2>Wgrywanie</h2>
@@ -151,6 +206,19 @@ footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);col
   <details><summary>Bezpieczeństwo strony pilota</summary><p>Strona pilota nie ma hasła. Każdy w Twojej sieci Wi-Fi może zmienić ustawienia. Nie udostępniaj jej w internecie.</p></details>
 </section>
 </div>
+<section id="kod">
+  <h2>Kod do własnych zmian</h2>
+  <p class="wstep">Cały kod odbiornika i pilota jest na GitHubie. Możesz go zmienić pod siebie i zbudować w PlatformIO. Użycie komercyjne jest niedozwolone.</p>
+  <p><a href="https://github.com/roleta-i-pilot/kod">github.com/roleta-i-pilot/kod</a></p>
+</section>
+<section id="liczniki">
+  <h2>Ile razy wgrano program</h2>
+  <div class="liczniki">
+    <p><b id="ile-odbiornik">–</b>Odbiornik</p>
+    <p><b id="ile-pilot">–</b>Pilot</p>
+  </div>
+  <p class="wstep">Liczą się tylko zakończone wgrania z tej strony, także ponowne. Liczby przechowuje zewnętrzna usługa Abacus. Jak każda strona w internecie, widzi ona Twój adres IP.</p>
+</section>
 </main>
 <footer class="w">
   <p>© 2026 autor projektów ROLETA PRO i Pilot rolet. Programy są udostępnione bezpłatnie, w stanie takim, jaki jest, bez gwarancji.</p>
@@ -163,11 +231,41 @@ footer{margin-top:56px;padding:26px 0 44px;border-top:1px solid var(--linia);col
     document.querySelectorAll('[data-co]').forEach(function(e){e.hidden=e.dataset.co!==co});
     pola.forEach(function(p){p.checked=p.value===co});
   }
-  function zAdresu(){pokaz(location.hash==='#pilot'?'pilot':'odbiornik')}
+  function zAdresu(){var h=location.hash;if(h==='#pilot')pokaz('pilot');else if(h===''||h==='#odbiornik')pokaz('odbiornik')}
   pola.forEach(function(p){p.addEventListener('change',function(){
     pokaz(p.value);history.replaceState(null,'',p.value==='pilot'?'#pilot':location.pathname+location.search);
   })});
   addEventListener('hashchange',zAdresu);zAdresu();
+})();
+</script>
+<script>
+// Liczniki zakończonych wgrań. Gdy usługa nie działa, zostaje kreska, a wgrywanie działa normalnie.
+(function(){
+  var API='https://abacus.jasoncameron.dev/',NS='/roleta-i-pilot.github.io/';
+  // testy na własnym komputerze nie zmieniają liczników
+  var publiczna=location.hostname==='roleta-i-pilot.github.io';
+  function pokaz(co,n){document.getElementById('ile-'+co).textContent=n.toLocaleString('pl-PL')}
+  function pytaj(akcja,co){
+    return fetch(API+akcja+NS+co,{referrerPolicy:'no-referrer',credentials:'omit'}).then(function(r){
+      if(r.status===404)return 0;  // nikt jeszcze nie wgrał
+      if(!r.ok)throw 0;
+      return r.json().then(function(j){return j.value});
+    }).then(function(n){if(typeof n==='number')pokaz(co,n)}).catch(function(){});
+  }
+  ['odbiornik','pilot'].forEach(function(co){pytaj('get',co)});
+  // okienko wgrywania zgłasza stan "finished" dopiero po udanym zapisie
+  function pilnuj(okno){
+    var co=okno.manifestPath==='manifest-pilot.json'?'pilot':'odbiornik',bylo=false;
+    var t=setInterval(function(){
+      var jest=!!okno._installState&&okno._installState.state==='finished';
+      if(jest&&!bylo&&publiczna)pytaj('hit',co);
+      bylo=jest;
+      if(!okno.isConnected)clearInterval(t);
+    },300);
+  }
+  new MutationObserver(function(zmiany){
+    zmiany.forEach(function(z){z.addedNodes.forEach(function(e){if(e.localName==='ewt-install-dialog')pilnuj(e)})});
+  }).observe(document.body,{childList:true});
 })();
 </script>
 </body>
